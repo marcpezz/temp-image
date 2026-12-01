@@ -32,6 +32,11 @@ RUN export HOME=/tmp && \
     chown -R 1000:100 /opt/conda/envs && \
     rm -rf /tmp/.conda /tmp/.cache /tmp/.ipython
 
+# The repository is not copied into the image; it is expected to be mounted or
+# cloned in the user's home directory at runtime. Add its src/ layout to the
+# Python path so `import copilot` works in the test-rag environment.
+ENV PYTHONPATH="/home/jovyan/agentic-rag-copilot/src"
+
 RUN echo "/opt/conda/bin/conda init > /dev/null " >> /etc/profile.d/conda.sh && \
     echo "exec /bin/bash" >> /etc/profile
 
