@@ -10,7 +10,7 @@ ENV JUPYTER_PATH="/usr/local/share/jupyter/kernels"
 
 
 RUN apt update && \
-    apt install -y gcc ++ 
+    apt install -y gcc g++ 
 
 RUN conda create -n test-rag python=3.12.9 && \
     conda init && \
